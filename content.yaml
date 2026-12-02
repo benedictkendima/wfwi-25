@@ -11,7 +11,7 @@
 #   after  : programme replaced by thank-you, highlights + gallery shown
 # Preview any phase without rebuilding:  index.html?phase=event
 # ---------------------------------------------------------------------
-phase: event
+phase: after
 
 site:
   url: "https://wfwi-nigeria-25.netlify.app"                      # final address, e.g. https://wfwinigeria25.org (needed for share previews)
