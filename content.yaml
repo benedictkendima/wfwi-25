@@ -14,10 +14,10 @@
 phase: before
 
 site:
-  url: ""                      # final address, e.g. https://wfwinigeria25.org (needed for share previews)
+  url: "https://wfwi-nigeria-25.netlify.app"                      # final address, e.g. https://wfwinigeria25.org (needed for share previews)
   title: "25 Years in Nigeria · Women for Women International"
   description: "Celebrating 25 years of empowering women and transforming communities in Nigeria."
-  og_image: ""                 # e.g. static/img/og.jpg (1200x630)
+  og_image: "static/img/og-theme.jpg"   # share preview on WhatsApp, LinkedIn, X, Facebook
   logo: "static/img/logo-dark.png"         # on light backgrounds (blank = text wordmark)
   logo_light: "static/img/logo-light.png"  # on the dark hero and footer
   goatcounter: ""              # e.g. wfwi25  -> https://wfwi25.goatcounter.com (blank = no analytics)
@@ -25,16 +25,17 @@ site:
 event:
   date_long: "Thursday, 10 December 2026"
   date_short: "10.12.2026"
-  time: ""                     # e.g. "5:00 PM"
+  time: "11:00 AM – 2:00 PM"
+  occasion: "On Human Rights Day and the closing day of the 16 Days of Activism"
   venue: "Crispan Event Centre"
   city: "Jos, Plateau State"
-  calendar_start: ""           # UTC, e.g. 20261210T160000Z  (blank = no calendar button)
-  calendar_end: ""
+  calendar_start: "20261210T100000Z"   # 11:00 WAT in UTC
+  calendar_end: "20261210T130000Z"     # 14:00 WAT in UTC
 
 hero:
   kicker: "Women for Women International · Nigeria"
   title: "Twenty-five years. *One thread.*"
-  theme: "Celebrating 25 Years of Empowering Women, Transforming Communities"
+  theme: "25 Years of Undeniable Impact: Strengthening Women, Shaping Communities in Nigeria."
   image: ""                    # e.g. static/img/hero.webp
 
 welcome:
@@ -52,12 +53,22 @@ about:
     - "For 25 years, we have stood alongside women facing conflict, poverty, displacement and marginalization, supporting them to rebuild their lives with dignity, confidence and hope."
 
 programme:
-  items: []                    # fill from the planning team, e.g.
-  #  - time: "5:00 PM"
-  #    title: "Arrival & photo exhibition"
-  #    detail: "Guests are welcomed into the foyer"
-  #    start: "17:00"           # 24h, used to highlight the live item on event day
-  #    end: "17:45"
+  note: "Presented in English and Hausa."
+  items:                       # start/end are 24h Jos time, used to highlight the live item on event day
+    - { time: "11:00 AM", start: "11:00", end: "11:30", title: "Red carpet arrival and cocktail reception", detail: "Registration, live saxophone, the photo exhibition and networking." }
+    - { time: "11:30 AM", start: "11:30", end: "11:40", title: "Opening formalities", detail: "National anthem, opening prayers and recognition of dignitaries." }
+    - { time: "11:40 AM", start: "11:40", end: "11:50", title: "Welcome address", detail: "Bukola Onyishi, Country Director, WfWI Nigeria" }
+    - { time: "11:50 AM", start: "11:50", end: "12:00", title: "Documentary screening", detail: "The story of Women for Women International in Nigeria." }
+    - { time: "12:00 PM", start: "12:00", end: "12:20", title: "Keynote address: 16 Days of Activism", detail: "Delivered on Human Rights Day, closing this year's 16 Days." }
+    - { time: "12:20 PM", start: "12:20", end: "12:25", title: "16 Days outreach recap film", detail: "Moments from this year's outreach." }
+    - { time: "12:25 PM", start: "12:25", end: "12:45", title: "Voices of impact", detail: "A graduate, a Change Agent, a Men's Engagement participant, an adolescent girl and one more participant share their stories, in Hausa or English." }
+    - { time: "12:45 PM", start: "12:45", end: "12:50", title: "Spoken word performance", detail: "A piece commissioned for the anniversary. Lunch is served to the tables." }
+    - { time: "12:50 PM", start: "12:50", end: "13:20", title: "Goodwill messages", detail: "From our partners and stakeholders." }
+    - { time: "1:20 PM", start: "13:20", end: "13:30", title: "Cultural performance", detail: "" }
+    - { time: "1:30 PM", start: "13:30", end: "13:40", title: "Cake cutting and toast", detail: "WfWI leadership" }
+    - { time: "1:40 PM", start: "13:40", end: "13:55", title: "Group photographs", detail: "" }
+    - { time: "1:55 PM", start: "13:55", end: "14:00", title: "Vote of thanks", detail: "" }
+    - { time: "2:00 PM", start: "14:00", end: "14:45", title: "Close and networking", detail: "Souvenir packs are presented at the exit." }
   guests:
     - name: "Dr. Rima Salah"
       role: "International Board Member, Women for Women International"
@@ -129,6 +140,7 @@ watch:
     - { title: "Event highlights", label: "Highlights", youtube_id: "", duration: "", phase: "after" }
 
 sixteen_days:
+  theme: "UNiTE to End Violence Against Women and Girls: Ensure justice, protect survivors, end impunity."
   intro: "In 2025, WfWI Nigeria led its first 16 Days of Activism campaign against gender-based violence, in collaboration with the Federal Ministry of Women Affairs and Social Development."
   activities: []               # e.g. - { title: "Community walk", photo: "static/img/16days/walk.webp" }
   stats: []                    # e.g. - { value: "12", label: "Communities reached" }

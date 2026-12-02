@@ -104,6 +104,7 @@
       <p class="invite__date">{{ ev.date_long }}</p>
       {% if ev.time %}<p class="invite__time">{{ ev.time }}</p>{% endif %}
       <p class="invite__venue">{{ ev.venue }}<br>{{ ev.city }}</p>
+      {% if ev.occasion %}<p class="invite__occasion">{{ ev.occasion }}</p>{% endif %}
       {% if ev.calendar_start %}<a class="btn btn--teal" target="_blank" rel="noopener"
         href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ '25 Years of WfWI Nigeria' | urlencode }}&amp;dates={{ ev.calendar_start }}/{{ ev.calendar_end }}&amp;location={{ (ev.venue ~ ', ' ~ ev.city) | urlencode }}">Add to calendar</a>{% endif %}
       <p class="invite__note">The full order of events will appear here on the day.</p>
@@ -120,6 +121,7 @@
         </li>
         {% endfor %}
       </ol>
+      {% if c.programme.note %}<p class="prog__note">{{ c.programme.note }}</p>{% endif %}
       {% else %}<p class="soon">Programme of events coming soon</p>{% endif %}
     </div>
 
@@ -262,6 +264,12 @@
   <div class="wrap">
     <p class="kicker kicker--ink"><span class="chap">07</span> 16 Days of Activism</p>
     <h2 class="display split">Sixteen days. <em>One voice.</em></h2>
+    {% if c.sixteen_days.theme %}
+    <blockquote class="theme16 reveal">
+      <span class="theme16__label">This year's theme</span>
+      “{{ c.sixteen_days.theme }}”
+    </blockquote>
+    {% endif %}
     <p class="lead reveal">{{ c.sixteen_days.intro }}</p>
     {% if c.sixteen_days.activities %}
     <div class="polaroids">

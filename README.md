@@ -36,11 +36,12 @@ Every push to main redeploys in about a minute.
 - Final web address
 - Partnership contact: name, role, email
 - Country Director's welcome message (~80 words)
-- Programme of events with times; guests/panelists with photos and bios
+- Keynote speaker's name, photo and bio; other guests/panelists
 - Six women's stories + portraits + signed consent
 - 16 Days: activities, photos, numbers, pledge wording
 - Partner and sponsor list + logos
 - Documentary link (YouTube ID goes in watch.films)
-- Hero photo (optional), share-preview image (optional)
+- Hero photo (optional)
+- Set site.url in content.yaml to the live address (needed for the share preview)
 - Confirm: impact figures, 2002 vs 2004 USA trip, 2008 clinic mention,
   donate link campaign code (currently IWD2025)
