@@ -1,0 +1,180 @@
+# =====================================================================
+#  WfWI Nigeria · 25th Anniversary Digital Impact Page
+#  ALL page content lives here. Edit, then run:  python build.py
+#  Empty fields ("" or []) are hidden or shown as "coming soon".
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# PHASE SWITCH  ->  before | event | after
+#   before : story leads, programme shows date/time/venue only
+#   event  : programme jumps to the top, live item highlighted
+#   after  : programme replaced by thank-you, highlights + gallery shown
+# Preview any phase without rebuilding:  index.html?phase=event
+# ---------------------------------------------------------------------
+phase: before
+
+site:
+  url: ""                      # final address, e.g. https://wfwinigeria25.org (needed for share previews)
+  title: "25 Years in Nigeria · Women for Women International"
+  description: "Celebrating 25 years of empowering women and transforming communities in Nigeria."
+  og_image: ""                 # e.g. static/img/og.jpg (1200x630)
+  logo: "static/img/logo-dark.png"         # on light backgrounds (blank = text wordmark)
+  logo_light: "static/img/logo-light.png"  # on the dark hero and footer
+  goatcounter: ""              # e.g. wfwi25  -> https://wfwi25.goatcounter.com (blank = no analytics)
+
+event:
+  date_long: "Thursday, 10 December 2026"
+  date_short: "10.12.2026"
+  time: ""                     # e.g. "5:00 PM"
+  venue: "Crispan Event Centre"
+  city: "Jos, Plateau State"
+  calendar_start: ""           # UTC, e.g. 20261210T160000Z  (blank = no calendar button)
+  calendar_end: ""
+
+hero:
+  kicker: "Women for Women International · Nigeria"
+  title: "Twenty-five years. *One thread.*"
+  theme: "Celebrating 25 Years of Empowering Women, Transforming Communities"
+  image: ""                    # e.g. static/img/hero.webp
+
+welcome:
+  director_name: "Bukola Onyishi"
+  director_title: "Country Director, WfWI Nigeria"
+  director_photo: "static/img/director.webp"
+  message: ""                  # ~80 words from the Country Director
+  vision: "To create a world in which all women determine the course of their lives and reach their full potential."
+  mission: "In countries affected by conflict and war, Women for Women International supports the most marginalized women to earn and save money, improve health and well-being, influence decisions in their home and community, and connect to networks for support. By utilizing skills, knowledge, and resources, she is able to create sustainable change for herself, her family, and community."
+
+about:
+  paragraphs:
+    - "Women for Women International Nigeria is an affiliate of Women for Women International, a global organization headquartered in Washington, DC, supporting women affected by conflict and crisis. Since 1993, WfWI has empowered more than 675,000 women worldwide through its 12-month social and economic empowerment programme, across nine countries."
+    - "In Nigeria, the journey began in 2000 through Attainable Self Advancement, and was registered in 2001 as a chapter of Women for Women International. What started with 100 women and a team of three has grown into a movement that has reached more than 114,652 women across 103 communities in six states."
+    - "For 25 years, we have stood alongside women facing conflict, poverty, displacement and marginalization, supporting them to rebuild their lives with dignity, confidence and hope."
+
+programme:
+  items: []                    # fill from the planning team, e.g.
+  #  - time: "5:00 PM"
+  #    title: "Arrival & photo exhibition"
+  #    detail: "Guests are welcomed into the foyer"
+  #    start: "17:00"           # 24h, used to highlight the live item on event day
+  #    end: "17:45"
+  guests:
+    - name: "Dr. Rima Salah"
+      role: "International Board Member, Women for Women International"
+      photo: ""
+      bio: "Former Deputy Executive Director of UNICEF and former Deputy Special Representative of the UN Secretary-General in the Central African Republic and Chad. A member of the Secretary-General's High-Level Panel on Peace Operations, she contributed to Security Council Resolution 1325 on Women, Peace and Security and Resolution 1612 on children in armed conflict. She is a faculty member at the Yale University Child Study Center and a recipient of the French Legion of Honour."
+
+journey:
+  intro: "A journey of continuous learning, innovation and strategic growth."
+  chapters:
+    - title: "Foundations"
+      years: "2000 – 2005"
+      milestones:
+        - { year: "2000", text: "Laid the foundation through a local non-profit, Attainable Self-Advancement." }
+        - { year: "2001", text: "Became a chapter of Women for Women International, with its head office in Enugu State." }
+        - { year: "2002", text: "Launched the first illustrated Women's World Manual and introduced the Men's Engagement Programme. Five participants travelled to the USA on a learning exchange." }
+        - { year: "2003", text: "Ngozi Uchenna Eze became our first indigenous Country Director. A field office opened in Jos, Plateau State." }
+        - { year: "2004", text: "A second group of five participants travelled to the USA on a learning exchange." }
+        - { year: "2005", text: "Introduced health training, clinic services and interfaith classes for Christian and Muslim women in Plateau State." }
+    - title: "Growing"
+      years: "2008 – 2015"
+      milestones:
+        - { year: "2008", text: "Opened a clinic for women and children with the Planned Parenthood Federation of Nigeria in Jos." }
+        - { year: "2010", text: "The Life Skills and Income Generation Programme evolved." }
+        - { year: "2011", text: "Reach expanded to 8,000 women every year." }
+        - { year: "2012", text: "Began opening individual bank accounts for every participant." }
+        - { year: "2015", text: "Piloted Village Savings and Loan Associations, introducing Village Agents." }
+    - title: "Transforming"
+      years: "2016 – 2021"
+      milestones:
+        - { year: "2016", text: "Bukola Onyishi became Country Director. The programme grew into the Social and Economic Empowerment Programme, and Jos became our head office." }
+        - { year: "2017", text: "Introduced the Change Agents programme, strengthening community ownership." }
+        - { year: "2018", text: "Expanded to Bauchi State." }
+        - { year: "2019", text: "Facilitated the founding of the VSLA Federation." }
+        - { year: "2020", text: "Extended to Kaduna State and opened Resource Centres to keep supporting women through COVID-19." }
+        - { year: "2021", text: "Strengthened partnerships with six women's rights organizations in Plateau, Bauchi and Kaduna." }
+    - title: "Leading"
+      years: "2022 – 2026"
+      milestones:
+        - { year: "2022", text: "Supported the gazetting of the Plateau State VAPP Act and named our first licensed partner, RISD." }
+        - { year: "2023", text: "Began work in Cross River State and launched the Graduate Support Network." }
+        - { year: "2024", text: "Launched the Adolescent Girls Pilot Programme for the next generation." }
+        - { year: "2025", text: "Expanded to Benue State with licensed partner OWACDO, and led our first 16 Days of Activism campaign with the Federal Ministry of Women Affairs." }
+        - { year: "2026", text: "Celebrating 25 years of strengthening women and shaping communities in Nigeria." }
+
+impact:
+  intro: "When women are empowered, families thrive, communities prosper and nations grow stronger."
+  stats:
+    - { value: 114652, suffix: "", label: "Women reached across Nigeria" }
+    - { value: 103, suffix: "", label: "Communities served" }
+    - { value: 6, suffix: "", label: "States: Enugu, Plateau, Kaduna, Bauchi, Cross River and Benue" }
+    - { value: 17567, suffix: "", label: "Men engaged as partners in change" }
+    - { value: 150, suffix: "", label: "Adolescent girls in our newest programme" }
+    - { value: 53, suffix: "", label: "Staff today, from a team of three in 2000" }
+  footnote: "Globally, WfWI has supported more than 675,000 women in nine countries since 1993."
+
+stories:
+  intro: "In her own words."
+  items: []                    # six stories, only with signed consent for online use
+  #  - name: "First name"
+  #    place: "Plateau State"
+  #    photo: "static/img/stories/name.webp"
+  #    quote: "Short pull quote"
+  #    story: "Full first-person story..."
+
+watch:
+  films:
+    - { title: "Our documentary", label: "Documentary", youtube_id: "", duration: "", phase: "all" }
+    - { title: "16 Days of Activism outreach", label: "Outreach recap", youtube_id: "", duration: "", phase: "all" }
+    - { title: "Event highlights", label: "Highlights", youtube_id: "", duration: "", phase: "after" }
+
+sixteen_days:
+  intro: "In 2025, WfWI Nigeria led its first 16 Days of Activism campaign against gender-based violence, in collaboration with the Federal Ministry of Women Affairs and Social Development."
+  activities: []               # e.g. - { title: "Community walk", photo: "static/img/16days/walk.webp" }
+  stats: []                    # e.g. - { value: "12", label: "Communities reached" }
+  pledge: ""                   # 16 Days pledge wording
+
+partners:
+  thanks: "To our funding partners, institutional donors, corporate sponsors, government partners, foundations and strategic collaborators: thank you for walking this journey with us. Your trust and support have restored hope, unlocked opportunities and helped women become agents of change in their families and communities."
+  sponsors: []                 # event sponsors, e.g. - { name: "Name", logo: "static/img/logos/x.svg" }
+  list: []                     # all partners across 25 years
+
+partner_with_us:
+  title: "The next 25 years *begin with you.*"
+  intro: "The first 25 years were about transforming lives. The next 25 will be about transforming futures. We invite governments, development partners, foundations, corporate organizations, philanthropists and technology leaders to join us."
+  commitments:
+    - { title: "Expand our reach", text: "Serve more women in conflict-affected and underserved communities with the skills, finance and support to thrive." }
+    - { title: "Lead the national agenda", text: "Generate evidence, influence policy and champion innovation for gender equality." }
+    - { title: "Scale what works", text: "Grow community-driven solutions through our Stronger Women, Stronger Nations model." }
+    - { title: "Invest in our people", text: "Build a skilled, innovative workforce ready for a changing landscape." }
+  ai_intro: "Used responsibly, artificial intelligence will help us reach further, act faster and deliver more value from every investment."
+  ai_points:
+    - "Reach more women by identifying underserved communities and emerging needs"
+    - "Personalized learning in local languages, with AI coaching and business support"
+    - "Real-time evidence that strengthens accountability and learning"
+    - "Amplify women's voices through digital storytelling and advocacy"
+    - "Digital literacy and AI readiness so no woman is left behind"
+  contact_name: ""
+  contact_role: ""
+  contact_email: ""
+  contact_photo: ""
+  form_note: "We use your details only to respond to your enquiry, in line with the Nigeria Data Protection Act."
+
+support:
+  title: "Support *her journey.*"
+  text: "Not ready for a partnership? You can still stand with women rebuilding their lives. Give directly to Women for Women International."
+  qr: "static/img/qr-donate.png"
+  url: "https://www.womenforwomen.org/?form=IWD2025&src=LBWD25031A"   # TODO: confirm a 25th-anniversary form/src code with WfWI
+  button: "Give to WfWI"
+
+after:
+  thank_you_title: "Thank you for *celebrating with us.*"
+  thank_you: ""                # after-event message
+  gallery: []                  # e.g. - { src: "static/img/gallery/01.webp", alt: "..." }
+
+socials:
+  website: "https://www.womenforwomen.org"
+  facebook: "https://www.facebook.com/womenforwomeninternationalnigeria"
+  instagram: "https://www.instagram.com/wfw_nigeria"
+  threads: "https://www.threads.net/@wfw_nigeria"
+  x: "https://x.com/wfwnigeria"

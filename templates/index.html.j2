@@ -1,0 +1,422 @@
+{% set ev = c.event %}{% set pw = c.partner_with_us %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ c.site.title }}</title>
+<meta name="description" content="{{ c.site.description }}">
+<meta name="theme-color" content="#00474F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ c.site.title }}">
+<meta property="og:description" content="{{ c.site.description }}">
+{% if c.site.url %}<meta property="og:url" content="{{ c.site.url }}">{% endif %}
+{% if c.site.og_image %}<meta property="og:image" content="{{ c.site.url }}/{{ c.site.og_image }}">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body data-phase="{{ c.phase }}">
+
+<a class="skip" href="#programme">Skip to programme</a>
+
+<!-- ===== Top bar ===== -->
+<header class="topbar">
+  <a href="#top" class="brand" aria-label="Back to top">
+    {% if c.site.logo %}<img class="brand__logo brand__logo--light" src="{{ c.site.logo_light }}" alt="Women for Women International" width="151" height="24"><img class="brand__logo brand__logo--dark" src="{{ c.site.logo }}" alt="" width="151" height="24">
+    {% else %}<span class="brand__25">25</span><span class="brand__name">WfWI<br><small>Nigeria</small></span>{% endif %}
+  </a>
+  <a href="#programme" class="topbar__cta" data-show="event">Programme</a>
+  <a href="#partner" class="topbar__cta" data-show="before after">Partner with us</a>
+</header>
+
+<main id="top">
+<svg class="thread" aria-hidden="true"><path/><circle r="5"/></svg>
+
+<!-- ===== 01 HERO ===== -->
+<section class="hero" id="welcome-top" style="--o:10">
+  <div class="hero__pattern" aria-hidden="true"></div>
+  {% if c.hero.image %}<img class="hero__img" src="{{ c.hero.image }}" alt="" fetchpriority="high">{% endif %}
+  <svg class="hero__25" viewBox="0 0 400 260" aria-hidden="true"><text x="50%" y="225" text-anchor="middle">25</text></svg>
+  <div class="hero__body wrap">
+    <p class="kicker kicker--gold">{{ c.hero.kicker }}</p>
+    <h1 class="hero__title split">{{ c.hero.title | emph }}</h1>
+    <p class="hero__theme reveal">{{ c.hero.theme }}</p>
+    <p class="hero__meta reveal">
+      <span>{{ ev.date_long }}{% if ev.time %} · {{ ev.time }}{% endif %}</span>
+      <span>{{ ev.venue }}, {{ ev.city }}</span>
+    </p>
+  </div>
+  <a href="#welcome" class="hero__scroll" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ===== AFTER: THANK YOU ===== -->
+<section class="sec sec--teal thanks" id="thank-you" data-show="after" style="--o:15">
+  <div class="wrap">
+    <p class="kicker kicker--gold">10 December 2026</p>
+    <h2 class="display split">{{ c.after.thank_you_title | emph }}</h2>
+    {% if c.after.thank_you %}<p class="lead reveal">{{ c.after.thank_you }}</p>
+    {% else %}<p class="soon soon--dark reveal">Thank-you message coming soon</p>{% endif %}
+    <a class="btn btn--orange reveal" href="#watch">Watch the highlights</a>
+  </div>
+</section>
+
+<!-- ===== 02 WELCOME ===== -->
+<section class="sec sec--paper" id="welcome" style="--o:20">
+  <div class="wrap">
+    <p class="kicker"><span class="chap">01</span> Welcome</p>
+    <div class="director reveal">
+      {% if c.welcome.director_photo %}<img class="director__photo" src="{{ c.welcome.director_photo }}" alt="{{ c.welcome.director_name }}" loading="lazy">
+      {% else %}<div class="director__photo director__photo--empty" aria-hidden="true">25</div>{% endif %}
+      {% if c.welcome.message %}
+      <blockquote class="director__quote">{{ c.welcome.message }}</blockquote>
+      {% else %}<p class="soon">Welcome message from the Country Director coming soon</p>{% endif %}
+      <p class="director__name">{{ c.welcome.director_name }}<small>{{ c.welcome.director_title }}</small></p>
+    </div>
+
+    <div class="vm">
+      <div class="vm__item reveal">
+        <p class="kicker">Our vision</p>
+        <p class="vm__text">{{ c.welcome.vision }}</p>
+      </div>
+      <div class="vm__item reveal">
+        <p class="kicker">Our mission</p>
+        <p>{{ c.welcome.mission }}</p>
+      </div>
+    </div>
+
+    <div class="about">
+      {% for p in c.about.paragraphs %}<p class="reveal{% if loop.first %} dropcap{% endif %}">{{ p }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 PROGRAMME ===== -->
+<section class="sec sec--ivory programme" id="programme" data-show="before event" style="--o:30">
+  <div class="wrap">
+    <p class="kicker"><span class="chap">02</span> Programme of events</p>
+    <h2 class="display split">The <em>celebration</em></h2>
+
+    <div class="invite reveal" data-show="before">
+      <p class="invite__label">You are invited</p>
+      <p class="invite__date">{{ ev.date_long }}</p>
+      {% if ev.time %}<p class="invite__time">{{ ev.time }}</p>{% endif %}
+      <p class="invite__venue">{{ ev.venue }}<br>{{ ev.city }}</p>
+      {% if ev.calendar_start %}<a class="btn btn--teal" target="_blank" rel="noopener"
+        href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ '25 Years of WfWI Nigeria' | urlencode }}&amp;dates={{ ev.calendar_start }}/{{ ev.calendar_end }}&amp;location={{ (ev.venue ~ ', ' ~ ev.city) | urlencode }}">Add to calendar</a>{% endif %}
+      <p class="invite__note">The full order of events will appear here on the day.</p>
+    </div>
+
+    <div data-show="event">
+      {% if c.programme['items'] %}
+      <ol class="prog">
+        {% for i in c.programme['items'] %}
+        <li class="prog__item reveal" data-start="{{ i.start }}" data-end="{{ i.end }}">
+          <span class="prog__time">{{ i.time }}</span>
+          <span class="prog__title">{{ i.title }}</span>
+          {% if i.detail %}<span class="prog__detail">{{ i.detail }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}<p class="soon">Programme of events coming soon</p>{% endif %}
+    </div>
+
+    {% if c.programme.guests %}
+    <h3 class="sub reveal">Distinguished guests</h3>
+    {% for g in c.programme.guests %}
+    <details class="guest reveal">
+      <summary>
+        {% if g.photo %}<img src="{{ g.photo }}" alt="" loading="lazy">{% else %}<span class="guest__mono" aria-hidden="true">{{ g.name.split()[-1][0] }}</span>{% endif %}
+        <span><strong>{{ g.name }}</strong><small>{{ g.role }}</small></span>
+      </summary>
+      <p>{{ g.bio }}</p>
+    </details>
+    {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+<!-- ===== 04 JOURNEY ===== -->
+<section class="sec sec--paper" id="journey" style="--o:40">
+  <div class="wrap">
+    <p class="kicker"><span class="chap">03</span> Our journey</p>
+    <h2 class="display split">2000 <em>to</em> 2026</h2>
+    <p class="lead reveal">{{ c.journey.intro }}</p>
+  </div>
+  {% for ch in c.journey.chapters %}
+  <div class="chapter">
+    <div class="wrap chapter__head reveal">
+      <span class="chapter__num">{{ ['I','II','III','IV','V'][loop.index0] }}</span>
+      <span><strong>{{ ch.title }}</strong><small>{{ ch.years }}</small></span>
+    </div>
+    <div class="rail" tabindex="0" aria-label="{{ ch.title }} milestones, swipe sideways">
+      {% for m in ch.milestones %}
+      <article class="mile">
+        <span class="mile__knot" aria-hidden="true"></span>
+        <p class="mile__year">{{ m.year }}</p>
+        <p>{{ m.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <p class="wrap swipe-hint" aria-hidden="true">Swipe to follow the thread →</p>
+</section>
+
+<!-- ===== 05 IMPACT ===== -->
+<section class="sec sec--teal impact" id="impact" style="--o:50">
+  <div class="hero__pattern" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker kicker--gold"><span class="chap">04</span> Impact in numbers</p>
+    <h2 class="display split">25 years, <em>counted</em></h2>
+    <p class="lead reveal">{{ c.impact.intro }}</p>
+    <ul class="stats">
+      {% for s in c.impact.stats %}
+      <li class="stat reveal">
+        <strong class="stat__num" data-count="{{ s.value }}" data-suffix="{{ s.suffix }}">{{ s.value | thousands }}{{ s.suffix }}</strong>
+        <span class="stat__label">{{ s.label }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="footnote reveal">{{ c.impact.footnote }}</p>
+  </div>
+</section>
+
+<!-- ===== 06 HER STORY ===== -->
+<section class="sec sec--ivory" id="stories" style="--o:60">
+  <div class="wrap">
+    <p class="kicker"><span class="chap">05</span> Her story</p>
+    <h2 class="display split">Her story, <em>in her own words</em></h2>
+    {% if c.stories['items'] %}
+    <div class="stories">
+      {% for s in c.stories['items'] %}
+      <button class="story reveal" type="button" data-story="{{ loop.index0 }}">
+        <img class="story__img" src="{{ s.photo }}" alt="Portrait of {{ s.name }}" loading="lazy">
+        <span class="story__quote">“{{ s.quote }}”</span>
+        <span class="story__name">{{ s.name }}<small>{{ s.place }}</small></span>
+      </button>
+      <template id="story-{{ loop.index0 }}">
+        <img src="{{ s.photo }}" alt="Portrait of {{ s.name }}">
+        <p class="kicker">{{ s.place }}</p>
+        <h3>{{ s.name }}</h3>
+        <p class="dropcap">{{ s.story }}</p>
+      </template>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="stories stories--empty" aria-hidden="true">
+      {% for n in range(6) %}<div class="story story--empty reveal"></div>{% endfor %}
+    </div>
+    <p class="soon">Six women. Six journeys. Stories coming soon.</p>
+    {% endif %}
+  </div>
+</section>
+
+<dialog class="sheet" id="sheet">
+  <button class="sheet__close" type="button" aria-label="Close">×</button>
+  <div class="sheet__body"></div>
+</dialog>
+
+<!-- ===== 07 WATCH ===== -->
+<section class="sec sec--dark" id="watch" style="--o:70">
+  <div class="wrap">
+    <p class="kicker kicker--gold"><span class="chap">06</span> Watch</p>
+    <h2 class="display split">Stories <em>on film</em></h2>
+    <div class="films">
+      {% for f in c.watch.films %}
+      <article class="film reveal" {% if f.phase != 'all' %}data-show="{{ f.phase }}"{% endif %}>
+        {% if f.youtube_id %}
+        <button class="film__frame" type="button" data-yt="{{ f.youtube_id }}" aria-label="Play {{ f.title }}"
+          style="background-image:url('https://i.ytimg.com/vi/{{ f.youtube_id }}/hqdefault.jpg')">
+          <span class="play" aria-hidden="true"></span>
+          {% if f.duration %}<span class="film__dur">{{ f.duration }}</span>{% endif %}
+        </button>
+        {% else %}
+        <div class="film__frame film__frame--empty"><span class="soon soon--dark">Film coming soon</span></div>
+        {% endif %}
+        <p class="kicker kicker--gold">{{ f.label }}</p>
+        <h3 class="film__title">{{ f.title }}</h3>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== AFTER: GALLERY ===== -->
+<section class="sec sec--paper" id="gallery" data-show="after" style="--o:75">
+  <div class="wrap">
+    <p class="kicker"><span class="chap">✦</span> Gallery</p>
+    <h2 class="display split">The <em>night</em> in pictures</h2>
+    {% if c.after.gallery %}
+    <div class="gallery">
+      {% for g in c.after.gallery %}<img class="reveal-img" src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy">{% endfor %}
+    </div>
+    {% else %}<p class="soon">Photographs from the celebration coming soon</p>{% endif %}
+  </div>
+</section>
+
+<!-- ===== 08 16 DAYS ===== -->
+<section class="sec sec--orange" id="16days" style="--o:80">
+  <div class="wrap">
+    <p class="kicker kicker--ink"><span class="chap">07</span> 16 Days of Activism</p>
+    <h2 class="display split">Sixteen days. <em>One voice.</em></h2>
+    <p class="lead reveal">{{ c.sixteen_days.intro }}</p>
+    {% if c.sixteen_days.activities %}
+    <div class="polaroids">
+      {% for a in c.sixteen_days.activities %}
+      <figure class="polaroid reveal"><img src="{{ a.photo }}" alt="{{ a.title }}" loading="lazy"><figcaption>{{ a.title }}</figcaption></figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if c.sixteen_days.stats %}
+    <ul class="mini-stats">
+      {% for s in c.sixteen_days.stats %}<li class="reveal"><strong>{{ s.value }}</strong>{{ s.label }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <div class="pledge reveal">
+      <span class="pledge__seal" aria-hidden="true">25</span>
+      <p class="kicker">The pledge</p>
+      {% if c.sixteen_days.pledge %}<p class="pledge__text">“{{ c.sixteen_days.pledge }}”</p>
+      {% else %}<p class="soon">Pledge wording coming soon</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== 09 PARTNERS ===== -->
+<section class="sec sec--paper" id="partners" style="--o:90">
+  <div class="wrap">
+    <p class="kicker"><span class="chap">08</span> Our partners</p>
+    <h2 class="display split">With <em>gratitude</em></h2>
+    <p class="lead reveal">{{ c.partners.thanks }}</p>
+    {% if c.partners.sponsors %}
+    <h3 class="sub">Event sponsors</h3>
+    <ul class="logos">{% for p in c.partners.sponsors %}<li>{% if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy">{% else %}{{ p.name }}{% endif %}</li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+  {% if c.partners.list %}
+  <div class="marquee" aria-label="Our partners">
+    <ul class="marquee__track">
+      {% for rep in range(2) %}{% for p in c.partners.list %}<li {% if rep %}aria-hidden="true"{% endif %}>{% if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy">{% else %}{{ p.name }}{% endif %}</li>{% endfor %}{% endfor %}
+    </ul>
+  </div>
+  {% else %}<div class="wrap"><p class="soon">Partner list coming soon</p></div>{% endif %}
+</section>
+
+<!-- ===== 10 PARTNER WITH US ===== -->
+<section class="sec sec--teal partner" id="partner" style="--o:100">
+  <div class="hero__pattern" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker kicker--gold"><span class="chap">09</span> Partner with us</p>
+    <h2 class="display split">{{ pw.title | emph }}</h2>
+    <p class="lead reveal">{{ pw.intro }}</p>
+
+    <ol class="ways">
+      {% for w in pw.commitments %}
+      <li class="reveal"><span class="ways__n">0{{ loop.index }}</span><strong>{{ w.title }}</strong><span>{{ w.text }}</span></li>
+      {% endfor %}
+    </ol>
+
+    <div class="ai reveal">
+      <p class="kicker kicker--gold">Innovation that serves humanity</p>
+      <p>{{ pw.ai_intro }}</p>
+      <ul>{% for p in pw.ai_points %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+
+    {% if pw.contact_name %}
+    <div class="contact reveal">
+      {% if pw.contact_photo %}<img src="{{ pw.contact_photo }}" alt="" loading="lazy">{% endif %}
+      <p><strong>{{ pw.contact_name }}</strong><small>{{ pw.contact_role }}</small>
+      {% if pw.contact_email %}<a href="mailto:{{ pw.contact_email }}">{{ pw.contact_email }}</a>{% endif %}</p>
+    </div>
+    {% endif %}
+
+    <form class="form reveal" name="partner-enquiry" method="POST" data-netlify="true" netlify-honeypot="company_site">
+      <input type="hidden" name="form-name" value="partner-enquiry">
+      <p class="hp"><label>Leave empty <input name="company_site" tabindex="-1" autocomplete="off"></label></p>
+      <h3>Start a conversation</h3>
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Organisation<input name="organisation" autocomplete="organization"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Message<textarea name="message" rows="3" required></textarea></label>
+      <button class="btn btn--orange" type="submit">Send enquiry</button>
+      <p class="form__note">{{ pw.form_note }}</p>
+      <p class="form__status" role="status" aria-live="polite"></p>
+      {% if pw.contact_email %}<p class="form__note">Prefer email? <a href="mailto:{{ pw.contact_email }}">{{ pw.contact_email }}</a></p>{% endif %}
+    </form>
+    <span class="knot-target" aria-hidden="true"></span>
+  </div>
+</section>
+
+<!-- ===== 11 SUPPORT US (giving, separate from partnership) ===== -->
+{% if c.support.url %}
+<section class="sec sec--ivory support" id="support" style="--o:105">
+  <div class="wrap">
+    <p class="kicker"><span class="chap">10</span> Support us</p>
+    <h2 class="display split">{{ c.support.title | emph }}</h2>
+    <p class="lead reveal">{{ c.support.text }}</p>
+    <div class="give reveal">
+      {% if c.support.qr %}
+      <figure class="give__qr">
+        <img src="{{ c.support.qr }}" alt="QR code linking to the Women for Women International donation page" width="240" height="240" loading="lazy">
+        <figcaption>Scan to give</figcaption>
+      </figure>
+      {% endif %}
+      <a class="btn btn--orange give__btn" href="{{ c.support.url }}" target="_blank" rel="noopener">{{ c.support.button }}</a>
+      <p class="give__link">Or open <a href="{{ c.support.url }}" target="_blank" rel="noopener">womenforwomen.org</a> to give online.</p>
+    </div>
+  </div>
+</section>
+{% endif %}
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  {% if c.site.logo_light %}<img class="footer__logo" src="{{ c.site.logo_light }}" alt="Women for Women International" width="252" height="40" loading="lazy">{% endif %}
+  <p class="footer__mark">Nigeria <span>·</span> 25</p>
+  <p class="footer__line">Stronger Women, Stronger Nations</p>
+  <p class="kicker kicker--gold">Share this page</p>
+  <div class="icons">
+    <a data-share="whatsapp" href="#" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.9-.6 1.1 0l.6 1.4c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.8-.2l1.4.6c.6.2.6.8 0 1.1-1 .7-2.3.7-3.4.1A8 8 0 0 1 8.9 11.6c-.6-1.1-.6-2.4.1-3.3z"/></svg></a>
+    <a data-share="linkedin" href="#" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM9.8 9h3.4v1.5c.5-.9 1.7-1.8 3.5-1.8 3.7 0 4.3 2.4 4.3 5.5V20h-3.6v-5.1c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H9.8z"/></svg></a>
+    <a data-share="x" href="#" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.3l-7.2 8.3 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zm-1.1 17.5h1.8L7.1 4.1H5.1z"/></svg></a>
+    <a data-share="facebook" href="#" aria-label="Share on Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></a>
+  </div>
+  <p class="kicker kicker--gold">Follow WfWI Nigeria</p>
+  <p class="follow">
+    <a href="{{ c.socials.facebook }}" target="_blank" rel="noopener">Facebook</a>
+    <a href="{{ c.socials.instagram }}" target="_blank" rel="noopener">Instagram</a>
+    <a href="{{ c.socials.threads }}" target="_blank" rel="noopener">Threads</a>
+    <a href="{{ c.socials.x }}" target="_blank" rel="noopener">X</a>
+    <a href="{{ c.socials.website }}" target="_blank" rel="noopener">womenforwomen.org</a>
+  </p>
+  <p class="footer__legal">© 2026 Women for Women International Nigeria</p>
+</footer>
+
+<!-- ===== Floating menu ===== -->
+<button class="pill" type="button" aria-expanded="false" aria-controls="menu">
+  <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="ring__bar" cx="20" cy="20" r="18"/></svg>
+  <span>Menu</span>
+</button>
+<nav class="menu" id="menu" aria-label="Sections" hidden>
+  <ol>
+    <li data-show="after"><a href="#thank-you"><span>✦</span>Thank you</a></li>
+    <li><a href="#welcome"><span>01</span>Welcome</a></li>
+    <li data-show="before event"><a href="#programme"><span>02</span>Programme</a></li>
+    <li><a href="#journey"><span>03</span>Our journey</a></li>
+    <li><a href="#impact"><span>04</span>Impact</a></li>
+    <li><a href="#stories"><span>05</span>Her story</a></li>
+    <li><a href="#watch"><span>06</span>Watch</a></li>
+    <li data-show="after"><a href="#gallery"><span>✦</span>Gallery</a></li>
+    <li><a href="#16days"><span>07</span>16 Days</a></li>
+    <li><a href="#partners"><span>08</span>Partners</a></li>
+    <li><a href="#partner"><span>09</span>Partner with us</a></li>
+    {% if c.support.url %}<li><a href="#support"><span>10</span>Support us</a></li>{% endif %}
+  </ol>
+</nav>
+
+<script src="static/js/main.js" defer></script>
+{% if c.site.goatcounter %}<script data-goatcounter="https://{{ c.site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
+</body>
+</html>
