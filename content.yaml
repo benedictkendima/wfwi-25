@@ -135,7 +135,7 @@ stories:
 
 watch:
   films:
-    - { title: "SheDares: Women for Women International Nigeria", label: "Documentary", youtube_id: "DcWJ05C0JE8", duration: "", phase: "all" }
+    - { title: "SheDares: Women for Women International Nigeria", label: "Documentary", youtube_id: "DcWJ05C0JE8", duration: "41:24", phase: "all" }
     - { title: "16 Days of Activism outreach", label: "Outreach recap", youtube_id: "", duration: "", phase: "all" }
     - { title: "Event highlights", label: "Highlights", youtube_id: "", duration: "", phase: "after" }
 
