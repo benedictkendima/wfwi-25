@@ -14,7 +14,7 @@
 phase: before
 
 site:
-  url: "https://wfwi-nigeria-25.netlify.app"                      # final address, e.g. https://wfwinigeria25.org (needed for share previews)
+  url: "https://wfwi.com.ng"   # live address, no trailing slash (needed for share previews)
   title: "25 Years in Nigeria · Women for Women International"
   description: "Celebrating 25 years of empowering women and transforming communities in Nigeria."
   og_image: "static/img/og-theme.jpg"   # share preview on WhatsApp, LinkedIn, X, Facebook
