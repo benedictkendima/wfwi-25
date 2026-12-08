@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 dist/
 .DS_Store
+*.mp4
+*.mov
+static/img/WhatsApp*
+static/img/Jean Bell*
