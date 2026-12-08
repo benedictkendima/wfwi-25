@@ -416,6 +416,14 @@ main > section { order: var(--o); }
 .marquee__track { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; width: max-content; animation: marquee 40s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(calc(-50% - .5rem)); } }
+.pcards { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.2rem; }
+.pcard { background: #fff; border-radius: 18px; padding: 1.6rem 1.4rem; box-shadow: 0 16px 34px -26px rgba(0,52,58,.45); outline: 1.5px dashed rgba(201,162,39,.6); outline-offset: -8px; }
+.pcard__logo { height: 96px; width: auto; margin-bottom: 1rem; }
+.pcard__mono { display: inline-grid; place-items: center; min-width: 64px; height: 64px; padding: 0 1rem; border-radius: 14px; background: var(--teal-800) var(--adire); color: var(--gold-light); font: 700 1.1rem var(--sans); letter-spacing: .08em; margin-bottom: 1rem; }
+.pcard__name { display: block; font: 500 1.3rem/1.25 var(--serif); color: var(--teal-800); }
+.pcard__about { font-size: .95rem; color: var(--muted); margin: .6rem 0 .8rem; }
+.pcard__link { font: 700 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); text-decoration: none; }
+@media (min-width: 760px) { .pcards { grid-template-columns: repeat(2, 1fr); } }
 
 /* ---------- Partner with us ---------- */
 .partner .hero__pattern { opacity: .07; }

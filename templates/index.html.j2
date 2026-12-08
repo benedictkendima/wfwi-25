@@ -400,7 +400,21 @@
     <ul class="logos">{% for p in c.partners.sponsors %}<li>{% if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy">{% else %}{{ p.name }}{% endif %}</li>{% endfor %}</ul>
     {% endif %}
   </div>
-  {% if c.partners.list %}
+  {% if c.partners.list and c.partners.list | length <= 6 %}
+  <div class="wrap">
+    <ul class="pcards">
+      {% for p in c.partners.list %}
+      <li class="pcard reveal">
+        {% if p.logo %}<img class="pcard__logo" src="{{ p.logo }}" alt="{{ p.full or p.name }} logo" loading="lazy">
+        {% else %}<span class="pcard__mono" aria-hidden="true">{{ p.name }}</span>{% endif %}
+        <strong class="pcard__name">{{ p.full or p.name }}</strong>
+        {% if p.about %}<p class="pcard__about">{{ p.about }}</p>{% endif %}
+        {% if p.url %}<a class="pcard__link" href="{{ p.url }}" target="_blank" rel="noopener">Visit website →</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% elif c.partners.list %}
   <div class="marquee" aria-label="Our partners">
     <ul class="marquee__track">
       {% for rep in range(2) %}{% for p in c.partners.list %}<li {% if rep %}aria-hidden="true"{% endif %}>{% if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy">{% else %}{{ p.name }}{% endif %}</li>{% endfor %}{% endfor %}

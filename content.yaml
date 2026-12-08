@@ -290,7 +290,17 @@ sixteen_days:
 partners:
   thanks: "To our funding partners, institutional donors, corporate sponsors, government partners, foundations and strategic collaborators: thank you for walking this journey with us. Your trust and support have restored hope, unlocked opportunities and helped women become agents of change in their families and communities."
   sponsors: []                 # event sponsors, e.g. - { name: "Name", logo: "static/img/logos/x.svg" }
-  list: []                     # all partners across 25 years
+  list:                        # partners; logo e.g. static/img/logos/nhrc.png (blank = name card)
+    - name: "NHRC"
+      full: "National Human Rights Commission of Nigeria"
+      about: "Nigeria's national institution for the promotion and protection of human rights, established in 1995."
+      logo: "static/img/logos/nhrc.webp"
+      url: "https://nigeriarights.gov.ng"
+    - name: "FIDA Nigeria"
+      full: "International Federation of Women Lawyers, Nigeria"
+      about: "Women lawyers using the law to protect the rights of women and children in Nigeria since 1964."
+      logo: "static/img/logos/fida.webp"
+      url: "https://fida.org.ng"
 
 partner_with_us:
   title: "The next 25 years *begin with you.*"
