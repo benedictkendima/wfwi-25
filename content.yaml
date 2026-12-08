@@ -11,7 +11,10 @@
 #   after  : programme replaced by thank-you, highlights + gallery shown
 # Preview any phase without rebuilding:  index.html?phase=event
 # ---------------------------------------------------------------------
-phase: before
+phase: auto                    # auto = switches by itself on the dates below (no redeploy needed)
+phase_dates:                   # Jos time
+  event: "2026-12-10"
+  after: "2026-12-11"
 
 site:
   url: "https://wfwi.com.ng"   # live address, no trailing slash (needed for share previews)
@@ -42,7 +45,26 @@ welcome:
   director_name: "Bukola Onyishi"
   director_title: "Country Director, WfWI Nigeria"
   director_photo: "static/img/director.webp"
-  message: ""                  # ~80 words from the Country Director
+  message: "Let us protect survivors, pursue justice, end impunity, and build communities where every woman and girl can live, learn, lead, and thrive."   # short pull quote on the card
+  speech_title: "Opening remarks and welcome address"
+  speech:                     # full address, one paragraph per line (shown under "Read the full address")
+    - "Distinguished dignitaries, honoured guests, ladies and gentlemen,"
+    - "It is my pleasure to welcome you to the commemoration of the 2026 16 Days of Activism Against Gender-Based Violence, which holds special significance for us at Women for Women International Nigeria as we celebrate 25 years of strengthening women and shaping communities."
+    - "Over the past 25 years, we have remained steadfast in our commitment to investing in women affected by conflict, poverty, and marginalization. We have reached 114,652 women across 120 communities in six states and engaged over 17,567 men through our Men's Engagement Program. Through our integrated approach, we have supported women to strengthen their economic independence, develop their leadership capabilities, improve their financial literacy, understand their rights, and participate more actively in household and community decision-making. The introduction of our Adolescent Girls' Program in 2024 further demonstrates our commitment to empowering the next generation."
+    - "As we reflect on this year's campaign theme, “UNiTE to End Violence Against Women and Girls: Ensure Justice, Protect Survivors, End Impunity,” I urge us to move beyond conversations and declarations towards concrete and sustained action."
+    - "We must confront the underlying social, cultural, economic and institutional conditions that perpetuate gender-based violence. These include early and forced marriage, denial of education and inheritance, economic deprivation, harmful traditional practices and restrictions on women's decision-making. These are not merely private family matters; they are development, human rights, and social justice concerns."
+    - "I firmly believe that economic empowerment is an essential component of violence prevention. A woman without income, savings, or economic alternatives may find it difficult to leave an abusive relationship or make independent decisions about her future. This is why our work goes beyond livelihood skills to strengthen women's confidence, knowledge, agency and leadership."
+    - "We must also ensure that existing laws and policies translate into accessible justice, effective protection and survivor-centred services. Survivors deserve to be heard, protected and supported, while perpetrators must be held accountable, regardless of their status or influence."
+    - "Ending gender-based violence is a shared responsibility. I call on government institutions, traditional and religious leaders, men and boys, civil society organizations and development partners to work together to challenge harmful practices, promote girls' education, advance gender equality and create safer communities."
+    - "Our traditions should strengthen our communities, not become barriers to women's rights and opportunities."
+    - "As we celebrate our Silver Jubilee, I sincerely thank our partners, government institutions, traditional and religious leaders, community structures, staff, and, above all, the courageous women whose determination and resilience continue to inspire our work."
+    - "I also wish to express our solidarity with families affected by the recent killings in Plateau State and extend our heartfelt condolences. These tragic events reinforce the urgent need to protect lives, ensure accountability, and build peaceful and resilient communities."
+    - "Twenty-five years of our work in Nigeria have demonstrated that transformation is possible. However, our success must be measured not simply by the number of women reached or campaigns organized, but by whether women and girls are safer, more economically independent, respected and able to exercise their rights."
+    - "We remain committed to building a society where no girl is denied education because of her gender, no woman is trapped in violence because of economic dependence, and no survivor is denied justice."
+    - "As we commemorate these 16 Days of Activism, I urge us all to translate our conversations into commitments and our commitments into meaningful action."
+    - "Let us protect survivors, pursue justice, end impunity, and build communities where every woman and girl can live, learn, lead, and thrive."
+    - "On behalf of Women for Women International Nigeria, I warmly welcome you all."
+    - "Thank you."
   vision: "To create a world in which all women determine the course of their lives and reach their full potential."
   mission: "In countries affected by conflict and war, Women for Women International supports the most marginalized women to earn and save money, improve health and well-being, influence decisions in their home and community, and connect to networks for support. By utilizing skills, knowledge, and resources, she is able to create sustainable change for herself, her family, and community."
 
@@ -113,30 +135,147 @@ journey:
         - { year: "2025", text: "Expanded to Benue State with licensed partner OWACDO, and led our first 16 Days of Activism campaign with the Federal Ministry of Women Affairs." }
         - { year: "2026", text: "Celebrating 25 years of strengthening women and shaping communities in Nigeria." }
 
+leaders:
+  title: "The women who *led the way*"
+  intro: "Three Country Directors. One thread of leadership across 25 years."
+  people:                      # photo e.g. static/img/leaders/name.webp
+    - name: "Jean Bell"
+      role: "Pioneer Country Director"
+      years: "2000 – 2003"
+      theme: "Laying the Foundation"
+      photo: "static/img/jean-bell.webp"
+      summary: "Her vision and commitment laid the foundation for an organization that would become a trusted partner in advancing women's social and economic empowerment in Nigeria."
+      bio:
+        - "Jean Bell occupies a special place in the history of Women for Women International Nigeria as its pioneer Country Director. Her vision and commitment laid the foundation for an organization that would become a trusted partner in advancing women's social and economic empowerment in Nigeria."
+        - "As Executive Director of Attainable Self Advancement (ASA), she facilitated the introduction of Women for Women International to Nigeria, inviting its global founder, Zainab Salbi, to visit the country in 1999. Zainab’s visit brought attention to the difficult realities of women affected by ethnic violence, poverty, and social exclusion. Under her leadership, Women for Women International Nigeria commenced operations in 2000, with formal registration following in 2001 in Enugu State. What began with a modest enrolment of 100 women subsequently grew to 800 participants."
+        - "Jean introduced Esusu, a traditional savings system, into the programme to help women develop a culture of regular savings, financial discipline and mutual support. By integrating a familiar, community-based practice into programme implementation, she encouraged women to take greater responsibility for their financial wellbeing. This pioneering initiative laid the foundation for subsequent financial inclusion interventions aimed at strengthening women's economic independence and resilience."
+        - "Under her leadership, the organization extended its presence to Jos in 2003 and established the foundation for community-based programming and women's economic empowerment in addressing issues affecting women."
+        - "Jean Bell's legacy is one of vision, courage, and purposeful beginnings. Her contribution reminds us that lasting transformation often begins with a small group of people who believe that change is possible."
+    - name: "Ngozi Uchenna Eze"
+      role: "Country Director"
+      years: "2003 – 2016"
+      theme: "Expanding the Impact"
+      photo: "static/img/ngozi-eze.webp"
+      summary: "Her tenure represented an important period of program growth, institutional development and advocacy, reaching over 54,000 socially excluded women."
+      bio:
+        - "Ngozi Uchenna Eze is an accomplished development professional, women's rights advocate, and presently the Executive Director of Serene Research Foundation, an organization dedicated to research, holistic health, integrative healing therapies, wellness education, and economic empowerment. She has over two decades of professional experience across public, private and international development institutions, advancing the rights and wellbeing of women and children."
+        - "Ms Eze brought to Women for Women International Nigeria a deep understanding of the devastating consequences of war, conflict, poverty and gender inequality. Having experienced the Nigerian Civil War, she developed a personal commitment to improving the circumstances of women affected by conflict and social injustice."
+        - "In 2003, Ms Eze became the first indigenous Country Director of Women for Women International Nigeria after joining the organisation in 2000 as the first field officer."
+        - "Her tenure represented an important period of program growth, institutional development and advocacy. Under her leadership, the organization reached over 54,000 socially excluded women and strengthened its interventions in women's rights, livelihood development, literacy, financial inclusion and community engagement. Recognizing that sustainable change requires the participation of men, she advanced the organisation's Men's Engagement Program, bringing traditional rulers, religious leaders and other influential community members into conversations about women's rights, violence prevention, girls' education and family wellbeing."
+        - "Ms Eze pioneered several innovative program designs and approaches, including cooperative societies, impact investment initiatives, Village Savings and Loan Associations (VSLA), etc., to strengthen women's economic empowerment, promote financial inclusion, and create opportunities for sustainable livelihoods. Recognizing the importance of strategic partnerships in addressing the interconnected challenges women face, she strengthened collaborations with financial institutions, the Planned Parenthood Federation of Nigeria (PPFN) and the International Federation of Women Lawyers (FIDA), etc. These partnerships expanded women's access to financial services, reproductive health information and services, legal support, and knowledge of their rights."
+        - "Through her advocacy on national and international platforms, she brought greater visibility to the realities of Nigerian women affected by war, conflict and marginalization. She consistently championed the importance of investing in women's social and economic empowerment as a pathway to sustainable development, gender equality and lasting peace."
+        - "Her leadership was distinguished by program innovation, strategic partnerships and a deep commitment to creating opportunities for women to realize their power, exercise their rights and transform their own lives."
+        - "Ms Eze's outstanding contributions to women's empowerment and community development have earned her recognition both locally and internationally. She received the 2005 pioneer Amelia Earhart Award in Kansas, USA, and in 2015, the Inspirational Leadership certificate for lifelong dedication, presented by Women for Women International UK at the House of Lords, London, in recognition of her extraordinary commitment to women's rights in Nigeria."
+        - "In 2025, after the satisfactory conclusion of the MASK-WE project organised by SLANG GLOBAL for women's economic empowerment in South Eastern Nigeria, her mask was amongst those exhibited at the North Carolina Museum in the United States."
+        - "Ms Eze was also conferred with a traditional title and community services awards in Nigeria for her dedication to advancing women's rights, improving livelihoods, and promoting community development."
+        - "In 2026 during Women for Women International, Nigeria 25th anniversary celebration, she received the legacy leadership award in honour of her leadership service and enduring legacy in shaping their journey of impact."
+        - "These honours reflect the depth of her engagement with grassroots communities, the trust and respect she earned, and the lasting impact of her leadership. Her legacy extends beyond institutional achievements to the meaningful relationships she built and the opportunities she helped create for women to transform their own lives."
+        - "Ms Eze's legacy reflects a profound commitment to social justice, women's dignity and the belief that no woman should be condemned to a life of poverty, violence or exclusion."
+        - "Ms Eze holds a Master's Degree in Transpersonal Psychology from Sophia University (formerly Institute of Transpersonal Psychology), Palo Alto, California, a Bachelor of Science in Secretarial Administration, a climate ambassador certificate from the International People's College, Helsingør, Denmark, and certificates in Teaching English as a Foreign Language, in Entrepreneurship, level 4 HSK Chinese proficiency, intermediate certificate in French and the 2020 \"Chinese Bridge\" Chinese Medicine Culture Online Group exchange Project certificate (11–22 January, 2021) of Nanjing University of Chinese Medicine."
+        - "She is an Associate Member of the Institute of Mediators and Conciliators (ICMC), a member of the Enugu Literary Society and the Global Alliance for Ministries and Infrastructures for Peace (GAMIP). Her interests include holistic health, complementary and alternative medicine, literature, poetry, art, music and yoga."
+        - "Ngozi's professional journey reflects an enduring commitment to women's empowerment, social justice, peacebuilding, holistic wellbeing and community transformation. Her legacy continues to inspire efforts towards a more inclusive and equitable society."
+    - name: "Bukola Adeola Onyishi"
+      role: "Country Director"
+      years: "2016 – present"
+      theme: "Strengthening the Legacy and Shaping the Future"
+      photo: "static/img/director.webp"
+      summary: "Driving strategic growth, program innovation, institutional sustainability, and the next chapter of women-led transformation."
+      bio:
+        - "Bukola Adeola Onyishi's journey with Women for Women International Nigeria is a remarkable story of professional growth, dedication and purposeful leadership. Her career reflects a deep understanding of the organization, its mission and the realities of the women it serves."
+        - "She joined the organization in 2001 as a Field Officer, working directly with women and supporting program implementation, participant identification, monitoring, and evaluation. In 2003, she pioneered business skills training for program participants in Nigeria. Her professional journey within the organization saw her progress through several leadership positions, including Financial Officer, Finance and Administration Manager, and Deputy Country Director, before her appointment as Country Director in 2016."
+        - "Her tenure as Country Director has been characterized by geographical expansion, program innovation, strategic partnerships, and a continued commitment to strengthening women's social and economic power. Significant milestones during her leadership include expansion into Bauchi, Kaduna, and Cross River States; the introduction of the Adolescent Girls' Program; strengthening community-based initiatives; and adopting licensed partnerships to extend the organization's reach."
+        - "Under Bukola's leadership, women's financial inclusion was further strengthened through the evolution of Village Savings and Loan Associations (VSLAs) into VSLA Federations. This strategic innovation enabled women’s savings groups to pool their financial resources, build larger capital reserves, access increased financing opportunities and generate returns on their collective investments. The initiative further strengthened women's financial independence, entrepreneurial capacity and economic resilience, while promoting collective ownership and the long-term sustainability of their economic activities."
+        - "As of 2025, the organization's cumulative achievements across successive leadership tenures included reaching more than 114,652 women across 103 communities and engaging over 17,567 men through its Men's Engagement Program."
+        - "Having been part of the organization's journey since its formative years, Bukola represents an important link between its pioneering vision and its evolving future. Her leadership reflects the conviction that investing in women creates opportunities for lasting change across families, communities and generations."
+        - "In recognition of her significant contributions, Bukola was conferred with three traditional titles in Bauchi State: Tauraruwa of Tirwun, Uwar Mata of Bununu and Jaruma of Tafawa Balewa. These honours reflect the deep appreciation of the communities for her leadership, commitment to advancing women's social and economic wellbeing, and efforts to foster sustainable community development. They also speak to the trust, respect, and enduring relationships she has built with the communities in which the organization works."
+        - "Leadership legacy: Driving strategic growth, program innovation, institutional sustainability, and the next chapter of women-led transformation."
+
 impact:
   intro: "When women are empowered, families thrive, communities prosper and nations grow stronger."
   stats:
-    - { value: 114652, suffix: "", label: "Women reached across Nigeria" }
+    - { value: 114652, suffix: "", label: "Women and girls served and reached in Nigeria" }
     - { value: 103, suffix: "", label: "Communities served" }
     - { value: 6, suffix: "", label: "States: Enugu, Plateau, Kaduna, Bauchi, Cross River and Benue" }
-    - { value: 17567, suffix: "", label: "Men engaged as partners in change" }
+    - { value: 17567, suffix: "", label: "Men reached through our Men's Engagement Programme" }
     - { value: 150, suffix: "", label: "Adolescent girls in our newest programme" }
     - { value: 53, suffix: "", label: "Staff today, from a team of three in 2000" }
-  footnote: "Globally, WfWI has supported more than 675,000 women in nine countries since 1993."
+  reach_note: "Women and girls served and reached: 95,461 through the Stronger Women, Stronger Nations programme and 19,191 through microcredit and partners, from inception to the end of 2025."
+  footnote: "Globally, Women for Women International has reached 675,544 women and girls by the end of 2025."
+  stats_source: "WfWI programme operational statistics, 2025"
+
+  # ---- Before and after the 12-month programme (dumbbell chart) ----
+  outcomes_title: "What changes in *one year*"
+  outcomes_intro: "The share of women in our programme at the start and at the end of the 12 months."
+  outcomes:
+    - { label: "Engaged in income-generating activities", start: 76, end: 100 }
+    - { label: "Saving money", start: 41, end: 99 }
+    - { label: "Know their rights", start: 58, end: 97 }
+    - { label: "Know how to manage stress", start: 36, end: 91 }
+    - { label: "Correct antenatal care knowledge", start: 59, end: 78 }
+    - { label: "Facing food insecurity", start: 68, end: 14, lower_is_better: true }
+  income:
+    change: "+419%"
+    label: "Average monthly net income per woman"
+    start: "₦3,949"
+    end: "₦20,252"
+    start_usd: "$2.59"
+    end_usd: "$13.45"
+  context: "89.5% of women in Nigeria depend on informal income sources."
+  context_source: "World Bank / PUNCH, 2026; NBS, 2022"
+  outcomes_source: "WfWI Nigeria endline data, 2025"
 
 stories:
   intro: "In her own words."
-  items: []                    # six stories, only with signed consent for online use
-  #  - name: "First name"
-  #    place: "Plateau State"
-  #    photo: "static/img/stories/name.webp"
-  #    quote: "Short pull quote"
-  #    story: "Full first-person story..."
+  items:                       # shared with signed consent for online use
+    - name: "Kangyang Davou Musa"
+      place: "Plateau State"
+      role: "Programme participant"
+      photo: "static/img/stories/kangyang.webp"
+      quote: "Through Women for Women International, I found the strength to heal, rebuild my livelihood, and discover my voice."
+      story:
+        - "I witnessed the murder of my husband and my son during a violent attack and survived a gunshot while trying to protect my family. I thought my life had ended, but through Women for Women International, I found the strength to heal, rebuild my livelihood, and discover my voice. Today, I am helping women and families resolve conflicts peacefully and building hope where there was once fear."
+    - name: "Rebecca Peter"
+      place: "Plateau State"
+      role: ""
+      photo: "static/img/stories/rebecca.webp"
+      quote: "I want to be remembered as a mother who never gave up."
+      story:
+        - "I lost two husbands, two homes, and almost lost myself, but today I am rebuilding my life and standing strong for my six children. I want to be remembered as a mother who never gave up, even when everything she loved was taken from her."
+    - name: "Regina Ogenyi"
+      place: "Enugu State"
+      role: ""
+      photo: "static/img/stories/regina.webp"
+      quote: "The program has taught me that I can always start over."
+      story:
+        - "Even after violence forced us from our homes, and our farms became danger zones, the program has taught me that I can always start over. Years after graduation, these skills have become a lifeline for my family."
+    - name: "Lauratu Adamu Yau"
+      place: "Bauchi State"
+      role: ""
+      photo: "static/img/stories/lauratu.webp"
+      quote: "A woman's strength is not measured by what she receives, but by how many lives she can lift up."
+      story:
+        - "I went from a dependent to someone who constantly gives back because the program taught me that a woman's strength is not measured by what she receives, but by how many lives she can lift up."
+    - name: "Maryam Ibrahim"
+      place: "Bauchi State"
+      role: ""
+      photo: "static/img/stories/maryam.webp"
+      quote: "I have learnt that pain can become purpose."
+      story:
+        - "I could not become the lawyer I always dreamt of becoming, but today I am fighting for justice for women and girls."
+        - "From fighting over Garri as a displaced teenager to leading women and defending survivors of abuse, I have learnt that pain can become purpose."
+    - name: "Miracle Ezekiel"
+      place: "Bauchi State"
+      role: ""
+      photo: "static/img/stories/miracle.webp"
+      quote: "WfWI invested in me and gave me hope."
+      story:
+        - "I grew up being told that girls do not have much value. WfWI invested in me and gave me hope. Today, I earn my own income, lead in my community and help other women believe in their worth."
 
 watch:
-  films:
+  films:                       # youtube_id = only the code after youtu.be/
+    - { title: "Our Story: 25 Years in Nigeria", label: "Our story", youtube_id: "rOsxW94TBXQ", duration: "", phase: "all" }
     - { title: "SheDares: Women for Women International Nigeria", label: "Documentary", youtube_id: "DcWJ05C0JE8", duration: "41:24", phase: "all" }
-    - { title: "16 Days of Activism outreach", label: "Outreach recap", youtube_id: "", duration: "", phase: "all" }
+    - { title: "16 Days of Activism Highlights", label: "Outreach recap", youtube_id: "-BqwR08qqBk", duration: "10:33", phase: "all" }
     - { title: "Event highlights", label: "Highlights", youtube_id: "", duration: "", phase: "after" }
 
 sixteen_days:
@@ -144,7 +283,9 @@ sixteen_days:
   intro: "In 2025, WfWI Nigeria led its first 16 Days of Activism campaign against gender-based violence, in collaboration with the Federal Ministry of Women Affairs and Social Development."
   activities: []               # e.g. - { title: "Community walk", photo: "static/img/16days/walk.webp" }
   stats: []                    # e.g. - { value: "12", label: "Communities reached" }
-  pledge: ""                   # 16 Days pledge wording
+  pledge:                      # 16 Days pledge wording, one paragraph per line
+    - "At Women for Women International Nigeria, we pledge to continue to stand against all forms of violence against women and girls, to advance justice, safeguard survivors and challenge impunity. Through sustained investment in women and girls’ social and economic empowerment, strategic alliances, and community-led action, we will stand against harmful practices, break the culture of silence, and build a society where every woman and girl can live with dignity, exercise her rights, realise her power and shape a future that is free from violence, fear and discrimination."
+    - "Beyond the 16 Days of Activism, it is a promise to every woman, every girl, every day."
 
 partners:
   thanks: "To our funding partners, institutional donors, corporate sponsors, government partners, foundations and strategic collaborators: thank you for walking this journey with us. Your trust and support have restored hope, unlocked opportunities and helped women become agents of change in their families and communities."
@@ -168,7 +309,7 @@ partner_with_us:
     - "Digital literacy and AI readiness so no woman is left behind"
   contact_name: ""
   contact_role: ""
-  contact_email: ""
+  contact_email: "generalng@womenforwomen.org"
   contact_photo: ""
   form_note: "We use your details only to respond to your enquiry, in line with the Nigeria Data Protection Act."
 

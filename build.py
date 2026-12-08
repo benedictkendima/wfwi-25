@@ -3,6 +3,7 @@ import os
 import re
 import shutil
 import sys
+from datetime import datetime, timedelta, timezone
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -23,8 +24,20 @@ def load_content():
     with open(os.path.join(ROOT, "content.yaml"), encoding="utf-8") as f:
         content = yaml.safe_load(f)
     phase = content.get("phase", "before")
+    if phase == "auto":
+        # pick today's phase in Jos time; the page's JS also switches by date on its own
+        today = datetime.now(timezone(timedelta(hours=1))).date().isoformat()
+        dates = content.get("phase_dates", {})
+        if today >= str(dates.get("after", "9999")):
+            phase = "after"
+        elif today >= str(dates.get("event", "9999")):
+            phase = "event"
+        else:
+            phase = "before"
+        content["phase_auto"] = True
     if phase not in PHASES:
-        sys.exit(f"phase must be one of {PHASES}, got '{phase}'")
+        sys.exit(f"phase must be one of {PHASES} or auto, got '{phase}'")
+    content["phase"] = phase
     return content
 
 

@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap">
 <link rel="stylesheet" href="static/css/style.css">
 </head>
-<body data-phase="{{ c.phase }}">
+<body data-phase="{{ c.phase }}"{% if c.phase_auto %} data-phase-event="{{ c.phase_dates.event }}" data-phase-after="{{ c.phase_dates.after }}"{% endif %}>
 
 <a class="skip" href="#programme">Skip to programme</a>
 
@@ -74,6 +74,16 @@
       <blockquote class="director__quote">{{ c.welcome.message }}</blockquote>
       {% else %}<p class="soon">Welcome message from the Country Director coming soon</p>{% endif %}
       <p class="director__name">{{ c.welcome.director_name }}<small>{{ c.welcome.director_title }}</small></p>
+      {% if c.welcome.speech %}
+      <details class="speech">
+        <summary><span class="speech__open">Read the full address</span><span class="speech__close">Close the address</span></summary>
+        <div class="speech__body">
+          <p class="kicker">{{ c.welcome.speech_title }}</p>
+          {% for p in c.welcome.speech %}<p>{{ p }}</p>{% endfor %}
+          <p class="speech__sign">{{ c.welcome.director_name }}<small>{{ c.welcome.director_title }}</small></p>
+        </div>
+      </details>
+      {% endif %}
     </div>
 
     <div class="vm">
@@ -165,6 +175,36 @@
   </div>
   {% endfor %}
   <p class="wrap swipe-hint" aria-hidden="true">Swipe to follow the thread →</p>
+
+  {% if c.leaders and c.leaders.people %}
+  <div class="wrap leaders">
+    <h3 class="leaders__title split">{{ c.leaders.title | emph }}</h3>
+    {% if c.leaders.intro %}<p class="reveal">{{ c.leaders.intro }}</p>{% endif %}
+    <ul class="leaders__list">
+      {% for l in c.leaders.people %}
+      <li class="leader reveal">
+        {% if l.photo %}<img class="leader__photo" src="{{ l.photo }}" alt="Portrait of {{ l.name }}" loading="lazy">
+        {% else %}<span class="leader__photo leader__photo--empty" aria-hidden="true">{{ l.name.split()[0][0] if l.name else '✦' }}</span>{% endif %}
+        <span class="leader__years">{{ l.years }}</span>
+        <strong class="leader__name">{{ l.name }}</strong>
+        <span class="leader__role">{{ l.role }}</span>
+        {% if l.theme %}<span class="leader__theme">{{ l.theme }}</span>{% endif %}
+        {% if l.summary %}<p class="leader__note">{{ l.summary }}</p>{% endif %}
+        {% if l.bio %}
+        <button class="leader__more" type="button" data-sheet="leader-{{ loop.index0 }}">Read her story</button>
+        <template id="leader-{{ loop.index0 }}">
+          {% if l.photo %}<img class="sheet__portrait" src="{{ l.photo }}" alt="Portrait of {{ l.name }}">{% endif %}
+          <p class="kicker">{{ l.role }} · {{ l.years }}</p>
+          <h3>{{ l.name }}</h3>
+          {% if l.theme %}<p class="sheet__theme">{{ l.theme }}</p>{% endif %}
+          {% for para in l.bio %}<p{% if loop.first %} class="dropcap"{% endif %}>{{ para }}</p>{% endfor %}
+        </template>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
 </section>
 
 <!-- ===== 05 IMPACT ===== -->
@@ -182,7 +222,61 @@
       </li>
       {% endfor %}
     </ul>
+    {% if c.impact.reach_note %}<p class="reach-note reveal">{{ c.impact.reach_note }}</p>{% endif %}
     <p class="footnote reveal">{{ c.impact.footnote }}</p>
+    {% if c.impact.stats_source %}<p class="source reveal">Source: {{ c.impact.stats_source }}</p>{% endif %}
+
+    {% if c.impact.outcomes %}
+    <div class="outcomes">
+      <h3 class="outcomes__title reveal">{{ c.impact.outcomes_title | emph }}</h3>
+      <p class="reveal">{{ c.impact.outcomes_intro }}</p>
+      <p class="legend reveal" aria-hidden="true">
+        <span><i class="dot dot--start"></i>Start of programme</span>
+        <span><i class="dot dot--end"></i>End of programme</span>
+      </p>
+      <ul class="dumbbells">
+        {% for o in c.impact.outcomes %}
+        {% set lo = [o.start, o.end] | min %}{% set hi = [o.start, o.end] | max %}
+        <li class="db reveal{% if o.lower_is_better %} db--down{% endif %}" tabindex="0"
+            style="--s:{{ o.start }};--e:{{ o.end }};--lo:{{ lo }};--w:{{ hi - lo }}"
+            aria-label="{{ o.label }}: {{ o.start }}% at the start, {{ o.end }}% at the end">
+          <span class="db__label">{{ o.label }}{% if o.lower_is_better %} <em>(lower is better)</em>{% endif %}</span>
+          <span class="db__track" aria-hidden="true">
+            <span class="db__bar"></span>
+            <span class="db__pt db__pt--start"><b>{{ o.start }}%</b></span>
+            <span class="db__pt db__pt--end"><b>{{ o.end }}%</b></span>
+          </span>
+          <span class="db__tip" aria-hidden="true">Start {{ o.start }}% → End {{ o.end }}% ({{ '%+d' | format(o.end - o.start) }} points)</span>
+        </li>
+        {% endfor %}
+      </ul>
+
+      {% if c.impact.income %}{% set inc = c.impact.income %}
+      <div class="income reveal">
+        <strong class="income__change">{{ inc.change }}</strong>
+        <span class="income__label">{{ inc.label }}</span>
+        <span class="income__fromto"><span>{{ inc.start }}</span><i aria-hidden="true">→</i><span>{{ inc.end }}</span></span>
+        <span class="income__usd">{{ inc.start_usd }} → {{ inc.end_usd }} a month, start to end of programme</span>
+      </div>
+      {% endif %}
+
+      {% if c.impact.context %}
+      <p class="context reveal">{{ c.impact.context }} <span class="source">Source: {{ c.impact.context_source }}</span></p>
+      {% endif %}
+
+      <details class="table-view reveal">
+        <summary>View as a table</summary>
+        <table>
+          <thead><tr><th scope="col">Outcome</th><th scope="col">Start</th><th scope="col">End</th></tr></thead>
+          <tbody>
+            {% for o in c.impact.outcomes %}<tr><th scope="row">{{ o.label }}</th><td>{{ o.start }}%</td><td>{{ o.end }}%</td></tr>{% endfor %}
+            {% if c.impact.income %}<tr><th scope="row">{{ c.impact.income.label }}</th><td>{{ c.impact.income.start }}</td><td>{{ c.impact.income.end }}</td></tr>{% endif %}
+          </tbody>
+        </table>
+      </details>
+      <p class="source reveal">Source: {{ c.impact.outcomes_source }}</p>
+    </div>
+    {% endif %}
   </div>
 </section>
 
@@ -200,10 +294,11 @@
         <span class="story__name">{{ s.name }}<small>{{ s.place }}</small></span>
       </button>
       <template id="story-{{ loop.index0 }}">
-        <img src="{{ s.photo }}" alt="Portrait of {{ s.name }}">
-        <p class="kicker">{{ s.place }}</p>
+        <img class="sheet__portrait" src="{{ s.photo }}" alt="Portrait of {{ s.name }}">
+        <p class="kicker">{{ s.place }}{% if s.role %} · {{ s.role }}{% endif %}</p>
         <h3>{{ s.name }}</h3>
-        <p class="dropcap">{{ s.story }}</p>
+        {% set st = s.story if s.story is not string else [s.story] %}
+        {% for para in st %}<p class="sheet__quote">{% if loop.first %}“{% endif %}{{ para }}{% if loop.last %}”{% endif %}</p>{% endfor %}
       </template>
       {% endfor %}
     </div>
@@ -286,7 +381,9 @@
     <div class="pledge reveal">
       <span class="pledge__seal" aria-hidden="true">25</span>
       <p class="kicker">The pledge</p>
-      {% if c.sixteen_days.pledge %}<p class="pledge__text">“{{ c.sixteen_days.pledge }}”</p>
+      {% if c.sixteen_days.pledge %}
+      {% set pl = c.sixteen_days.pledge if c.sixteen_days.pledge is not string else c.sixteen_days.pledge.split('\n\n') %}
+      {% for para in pl %}<p class="pledge__text">{% if loop.first %}“{% endif %}{{ para }}{% if loop.last %}”{% endif %}</p>{% endfor %}
       {% else %}<p class="soon">Pledge wording coming soon</p>{% endif %}
     </div>
   </div>

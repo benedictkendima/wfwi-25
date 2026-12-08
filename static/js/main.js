@@ -7,7 +7,12 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  /* ---------- Phase preview: ?phase=before|event|after ---------- */
+    // auto mode: switch phase by today's date in Jos, so no redeploy is needed on the day
+  if (body.dataset.phaseEvent) {
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos' }).format(new Date()); // YYYY-MM-DD
+    body.dataset.phase = today >= body.dataset.phaseAfter ? 'after'
+      : today >= body.dataset.phaseEvent ? 'event' : 'before';
+  }
   const qp = new URLSearchParams(location.search).get('phase');
   if (['before', 'event', 'after'].includes(qp)) body.dataset.phase = qp;
 
@@ -135,13 +140,18 @@
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  /* ---------- Story bottom sheet ---------- */
+  /* ---------- Bottom sheet: stories and leaders ---------- */
   const sheet = $('#sheet');
   $$('[data-story]').forEach(btn => btn.addEventListener('click', () => {
     const tpl = $('#story-' + btn.dataset.story);
-    const bodyEl = $('.sheet__body', sheet);
-    bodyEl.replaceChildren(tpl.content.cloneNode(true));
+    $('.sheet__body', sheet).replaceChildren(tpl.content.cloneNode(true));
     sheet.showModal();
+  }));
+  $$('[data-sheet]').forEach(btn => btn.addEventListener('click', () => {
+    const tpl = $('#' + btn.dataset.sheet);
+    $('.sheet__body', sheet).replaceChildren(tpl.content.cloneNode(true));
+    sheet.showModal();
+    sheet.scrollTop = 0;
   }));
   $('.sheet__close')?.addEventListener('click', () => sheet.close());
   sheet?.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
