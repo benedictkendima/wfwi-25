@@ -91,12 +91,7 @@ programme:
     - { time: "1:40 PM", start: "13:40", end: "13:55", title: "Group photographs", detail: "" }
     - { time: "1:55 PM", start: "13:55", end: "14:00", title: "Vote of thanks", detail: "" }
     - { time: "2:00 PM", start: "14:00", end: "14:45", title: "Close and networking", detail: "Souvenir packs are presented at the exit." }
-  guests:
-    - name: "Dr. Rima Salah"
-      role: "International Board Member, Women for Women International"
-      photo: ""
-      bio: "Former Deputy Executive Director of UNICEF and former Deputy Special Representative of the UN Secretary-General in the Central African Republic and Chad. A member of the Secretary-General's High-Level Panel on Peace Operations, she contributed to Security Council Resolution 1325 on Women, Peace and Security and Resolution 1612 on children in armed conflict. She is a faculty member at the Yale University Child Study Center and a recipient of the French Legion of Honour."
-
+  
 journey:
   intro: "A journey of continuous learning, innovation and strategic growth."
   chapters:
